@@ -133,7 +133,7 @@ const ReviewsSection = () => {
         <br/>
         Individual results vary. A prescription is not guaranteed as part of your membership
       </div>
-      <a href="https://www.trustpilot.com/review/fmmeds.com" target="_blank">
+      <a href="https://www.trustpilot.com/review/fm-meds.com" target="_blank">
         <img className="h-12 mt-6" src={trustPilot} alt="Trustpilot Logo" />
       </a>
      

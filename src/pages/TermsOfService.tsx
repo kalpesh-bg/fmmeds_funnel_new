@@ -39,10 +39,10 @@ const TermsOfService = () => {
             <b>our</b>”) and govern your access to, and use of, our website and
             content{" "}
             <a
-              href="https://www.fmmeds.com"
+              href="https://www.fm-meds.com"
               className="text-blue-600 hover:underline underline"
             >
-              www.fmmeds.com
+              www.fm-meds.com
             </a>{" "}
             and any web-based and/or mobile application that require you to
             create an account in order to use the Services (as such term is
@@ -113,7 +113,7 @@ const TermsOfService = () => {
                 to={"/privacypolicy"}
                 className="text-blue-600 hover:underline underline"
               >
-                https://www.fmmeds.com/privacy/
+                https://www.fm-meds.com/privacy/
               </Link>
               .
             </li>
@@ -152,7 +152,7 @@ const TermsOfService = () => {
               to={"/privacypolicy"}
               className="text-blue-600 hover:underline underline"
             >
-              https://www.fmmeds.com/privacy/
+              https://www.fm-meds.com/privacy/
             </Link>
             , details how we may use, share and maintain any information that
             you provide to us or to the Professional Entities. Please note that

@@ -307,7 +307,7 @@ const CCPA = () => {
                 support@fmmeds.com
               </a>
             </li>
-            {/* <li>Visiting our website at the and contacting us at link on <a href="https://www.fmmeds.com/contact-us/" className="text-blue-600 hover:underline underline">fmmeds.com/contact-us</a></li> */}
+            {/* <li>Visiting our website at the and contacting us at link on <a href="https://www.fm-meds.com/contact-us/" className="text-blue-600 hover:underline underline">fm-meds.com/contact-us</a></li> */}
           </ul>
           <p className="mb-4 leading-relaxed text-lg">
             To process your request, we must be able to verify your identity

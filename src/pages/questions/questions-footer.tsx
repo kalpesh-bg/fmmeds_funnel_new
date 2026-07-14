@@ -13,7 +13,7 @@ const QuestionsFooter = () => {
 
         <div className="flex flex-col md:hidden justify-center items-center py-4 gap-4">
           <a
-            href="https://www.trustpilot.com/review/fmmeds.com"
+            href="https://www.trustpilot.com/review/fm-meds.com"
             target="_blank"
           >
             <div className="w-auto flex-shrink-0">
@@ -55,7 +55,7 @@ const QuestionsFooter = () => {
           {/* Top Section: Trustpilot Image */}
           <div className="flex justify-center mb-6">
             <a
-              href="https://www.trustpilot.com/review/fmmeds.com"
+              href="https://www.trustpilot.com/review/fm-meds.com"
               target="_blank"
             >
               <img
@@ -139,7 +139,7 @@ const QuestionsFooter = () => {
               <div className="h-16">
                 <div>
                 <a
-                  href="https://www.legitscript.com/websites/?checker_keywords=fmmeds.com"
+                  href="https://www.legitscript.com/websites/?checker_keywords=fm-meds.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block transition-opacity hover:opacity-80"
