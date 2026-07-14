@@ -1,0 +1,84 @@
+{
+  "tirzepatide": {
+    "name": "Tirzepatide",
+    "plans": {
+      "12-month": {
+        "shippingInterval": "3 Month supply every 90 Days.",
+        "totalSavings": "$1,080",
+        "monthPeriod": 12,
+        "planId": "6a4e13a5aa3aba14930d1856",
+        "product_id":61
+      },
+      "6-month": {
+        "shippingInterval": "3 Month supply today & 3 more in 90 Days.",
+        "totalSavings": "$360",
+        "monthPeriod": 6,
+        "planId": "6a4e1306aa3aba14930d17f2",
+        "product_id":59
+      },
+      "3-month": {
+        "shippingInterval": "3 Months Supply",
+        "totalSavings": "$120",
+        "monthPeriod": 3,
+        "planId": "6a4e12b0aa3aba14930d17a1",
+        "product_id":57
+      },
+      "monthly": {
+        "shippingInterval": "Monthly Supply",
+        "billingInterval": "Billed Monthly",
+        "firstMonthDiscount": 0,
+        "monthPeriod": 1,
+        "planId": "6a4e1203aa3aba14930d1744",
+        "product_id":55
+      },
+      "old-monthly": {
+        "shippingInterval": "Monthly Supply",
+        "billingInterval": "Billed Monthly",
+        "firstMonthDiscount": 0,
+        "monthPeriod": 1,
+        "planId": "6a00bace7933c59a89d0244a",
+        "product_id":55
+      }
+    }
+  },
+  "semaglutide": {
+    "name": "Semaglutide",
+    "plans": {
+      "12-month": {
+        "shippingInterval": "3 Month supply every 90 Days.",
+        "totalSavings": "$1,680",
+        "monthPeriod": 12,
+        "planId": "6a4e1571aa3aba14930d19c0",
+        "product_id":60
+      },
+      "6-month": {
+        "shippingInterval": "3 Month supply today & 3 more in 90 Days.",
+        "totalSavings": "$696",
+        "monthPeriod": 6,
+        "planId": "6a4e1514aa3aba14930d196f",
+        "product_id":58
+      },
+      "3-month": {
+        "shippingInterval": "3 Months Supply",
+        "totalSavings": "$318",
+        "monthPeriod": 3,
+        "planId": "6a4e14b8aa3aba14930d1910",
+        "product_id":56
+      },
+      "monthly": {
+        "shippingInterval": "Monthly Supply",
+        "firstMonthDiscount": 0,
+        "monthPeriod": 1,
+        "planId": "6a4e144caa3aba14930d18b7",
+        "product_id":54
+      },
+      "old-monthly": {
+        "shippingInterval": "Monthly Supply",
+        "firstMonthDiscount": 0,
+        "monthPeriod": 1,
+        "planId": "6a00bf3b7933c59a89d0244c",
+        "product_id":54
+      }
+    }
+  }
+}

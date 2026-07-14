@@ -1,0 +1,69 @@
+{
+  "tirzepatide": {
+    "name": "Tirzepatide",
+    "plans": {
+      "12-month": {
+        "shippingInterval": "3 Month supply every 90 Days.",
+        "totalSavings": "$1,080",
+        "monthPeriod": 12,
+        "planId": "698ca3a6aa8967100152d03d",
+        "product_id":61
+      },
+      "6-month": {
+        "shippingInterval": "3 Month supply today & 3 more in 90 Days.",
+        "totalSavings": "$360",
+        "monthPeriod": 6,
+        "planId": "698ca3a6aa8967100152d03c",
+        "product_id":59
+      },
+      "3-month": {
+        "shippingInterval": "3 Months Supply",
+        "totalSavings": "$120",
+        "monthPeriod": 3,
+        "planId": "698ca3a6aa8967100152d03b",
+        "product_id":57
+      },
+      "monthly": {
+        "shippingInterval": "Monthly Supply",
+        "billingInterval": "Billed Monthly",
+        "firstMonthDiscount": 0,
+        "monthPeriod": 1,
+        "planId": "698ca3a6aa8967100152d03a",
+        "product_id":55
+      }
+    }
+  },
+  "semaglutide": {
+    "name": "Semaglutide",
+    "plans": {
+      "12-month": {
+        "shippingInterval": "3 Month supply every 90 Days.",
+        "totalSavings": "$1,680",
+        "monthPeriod": 12,
+        "planId": "698ca3a6aa8967100152d041",
+        "product_id":60
+      },
+      "6-month": {
+        "shippingInterval": "3 Month supply today & 3 more in 90 Days.",
+        "totalSavings": "$696",
+        "monthPeriod": 6,
+        "planId": "698ca3a6aa8967100152d040",
+        "product_id":58
+      },
+      "3-month": {
+        "shippingInterval": "3 Months Supply",
+        "totalSavings": "$318",
+        "monthPeriod": 3,
+        "planId": "698ca3a6aa8967100152d03f",
+        "product_id":56
+      },
+      "monthly": {
+        "shippingInterval": "Monthly Supply",
+        "firstMonthDiscount": 0,
+        "monthPeriod": 1,
+        "planId": "698ca3a6aa8967100152d03e",
+        "product_id":54
+      }
+    }
+  }
+}

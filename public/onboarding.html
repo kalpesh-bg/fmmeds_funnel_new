@@ -1,0 +1,1896 @@
+<html lang="en-US" class="no-js no-svg">
+  <html>
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>FMMEDS Medical Intake</title>
+
+      <!-- Begin 2024-10-31 snippet1 by: wlmdHeaderSnippet -->
+      <script>
+        function checkDebug() {
+          if (!1 === window.be_quiet) return !0;
+          if (!1 === window.checkDebugValue) return !1;
+          if (window.checkDebugValue) return !0;
+          return (
+            "1" === new URLSearchParams(window.location.search).get("elog")
+              ? (window.checkDebugValue = !0)
+              : (window.checkDebugValue = !1),
+            window.checkDebugValue
+          );
+        }
+        function elog(o, c) {
+          c ? console.log(o) : checkDebug() && console.log("..", o);
+        }
+      </script>
+      <!-- Google Tag Manager -->
+      <script>
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+          var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l != "dataLayer" ? "&l=" + l : "";
+          j.async = true;
+          j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+          f.parentNode.insertBefore(j, f);
+        })(
+          window,
+          document,
+          "script",
+          "dataLayer",
+          window.location.hostname.indexOf("pay.") === 0
+            ? "GTM-P7GCSF95"
+            : "GTM-NRKS3JKX",
+        );
+      </script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          dataLayer.push(arguments);
+        }
+      </script>
+      <!-- End Google Tag Manager -->
+      <script>
+        function checkDebug() {
+          if (!1 === window.be_quiet) return !0;
+          if (!1 === window.checkDebugValue) return !1;
+          if (window.checkDebugValue) return !0;
+          return (
+            "1" === new URLSearchParams(window.location.search).get("elog")
+              ? (window.checkDebugValue = !0)
+              : (window.checkDebugValue = !1),
+            window.checkDebugValue
+          );
+        }
+        function elog(e, c) {
+          c ? console.log(e) : checkDebug() && console.log(e);
+        }
+        function tracking_start() {
+          var reset = new URLSearchParams(window.location.search).get(
+            "_track_reset",
+          );
+          if (reset == "1") {
+            forceTrackingCookie("");
+          }
+        }
+        function setTrackId(e) {
+          elog("****SET efcid:" + e, window.trackDebug);
+          window.trackingInfo.unid = e;
+          wlmdSetCookie("efcid", e, 7);
+          window.trackingInfo.codeset = 1;
+          wlmdSetCookie("wlmd_tracking_unid", e, 7);
+          elog("****Finished set efcid:" + e, window.trackDebug);
+        }
+        function useTrackId(e) {
+          elog("****USE efcid:" + e);
+          window.trackingInfo.unid = e;
+          //wlmdSetCookie("efcid", e);
+          window.trackingInfo.codeset = 1;
+          //wlmdSetCookie("wlmd_tracking_unid", e, 7);
+          elog("****Finished set efcid:" + e);
+        }
+
+        window.trackDebug = false;
+      </script>
+      <!-- std track-ev:  -->
+      <script type="text/javascript">
+        const wid_key = {
+            fname: "fullName[first]",
+            lname: "fullName[last]",
+            email: "email",
+            phone: "phoneNumber[full]",
+            shipping_state: "usState",
+            zip: "zipcode",
+            address: "address",
+            product: "sku",
+          },
+          non_default_fields = [
+            "formID",
+            "jsExecutionTracker",
+            "submitSource",
+            "buildDate",
+            "tracking_unid",
+            "__parentURL",
+            "rootdomain",
+            "today[month]",
+            "today[day]",
+            "today[year]",
+            "age",
+            "calculation",
+            "simple_spc",
+            "uniqueId",
+          ];
+        function goToCheckout(e) {
+          var o = getStoredWID();
+          o || (o = {});
+          const t = getVariable("steps");
+          let n = new URLSearchParams(window.location.search).get("uniqueId");
+          (n && (setWID("uniqueId", n), (o.uniqueId = n)),
+            (o.product = e),
+            proceedToCheckout(t.checkout, o),
+            console.log("ran proceedToCheckout"));
+        }
+        function addUrlWidKeys() {
+          var e = parseQueryString(window.location.search);
+          for (var o in wid_key) {
+            let t = wid_key[o],
+              n = datapointInArray(t, e);
+            if (n) {
+              elog("add from urlParams: " + t + "=" + n);
+              let e = {
+                unid: window.trackingInfo.unid,
+                name: t,
+                q_name: t + "^url",
+                value: n,
+                max_step: window.max_step ?? 1,
+                url: window.location.href,
+              };
+              (setWID(e.name, formatValueWID(e.name, e.value)),
+                addToRecordQueue(e.q_name, e));
+            }
+          }
+        }
+        function parseQueryString(e) {
+          const o = e.replace(/^\?/, "");
+          if (!o) return {};
+          const t = {};
+          return (
+            o.split("&").forEach((e) => {
+              const o = e.indexOf("=");
+              if (-1 === o) {
+                const o = decodeURIComponent(e);
+                return void setNestedValue(t, o, "");
+              }
+              const n = decodeURIComponent(e.substring(0, o)),
+                r = decodeURIComponent(e.substring(o + 1));
+              setNestedValue(t, n, r);
+            }),
+            t
+          );
+        }
+        function setNestedValue(e, o, t) {
+          const n = parseKey(o);
+          let r = e;
+          for (let e = 0; e < n.length - 1; e++) {
+            const o = n[e],
+              t = n[e + 1],
+              i = /^\d+$/.test(t);
+            (o in r
+              ? i && !Array.isArray(r[o])
+                ? (r[o] = [])
+                : !i && Array.isArray(r[o]) && (r[o] = {})
+              : (r[o] = i ? [] : {}),
+              (r = r[o]));
+          }
+          const i = n[n.length - 1];
+          if (Array.isArray(r)) {
+            r[parseInt(i, 10)] = t;
+          } else r[i] = t;
+        }
+        function parseKey(e) {
+          const o = [];
+          let t = "",
+            n = !1;
+          for (let r = 0; r < e.length; r++) {
+            const i = e[r];
+            "[" === i
+              ? (t && (o.push(t), (t = "")), (n = !0))
+              : "]" === i
+                ? ((t || n) && (o.push(t), (t = "")), (n = !1))
+                : (t += i);
+          }
+          return (t && o.push(t), o);
+        }
+        function datapointInArray(e, o) {
+          const t = parseKey(e);
+          return 1 === t.length
+            ? (o[e] ?? "")
+            : t.length > 1
+              ? datapointInArray(t[1], o[t[0]] ?? [])
+              : (console.warn("datapointInArray:"),
+                console.warn("nkey", e, "pkey", t),
+                "");
+        }
+        function checkDebug() {
+          if (!1 === window.be_quiet) return !0;
+          if (!1 === window.checkDebugValue) return !1;
+          if (window.checkDebugValue) return !0;
+          return (
+            "1" === new URLSearchParams(window.location.search).get("elog")
+              ? (window.checkDebugValue = !0)
+              : (window.checkDebugValue = !1),
+            window.checkDebugValue
+          );
+        }
+        function elog(e, o) {
+          (o || checkDebug()) && console.log(e);
+        }
+        function getStoredWID() {
+          if (window.WlmdIntakeData) return window.WlmdIntakeData;
+          var e = {};
+          try {
+            e = JSON.parse(getCookie("WlmdIntakeData"));
+          } catch (o) {
+            e = {};
+          }
+          return (e || (e = {}), (window.WlmdIntakeData = e), e);
+        }
+        function setWID(e, o) {
+          if (e) {
+            var t = getStoredWID();
+            if ((t || (t = {}), (t[e] = o), Array.isArray(o))) {
+              JSON.stringify(o).length > 120 && (t[e] = "[long array]");
+            } else o.length > 120 && (t[e] = o.substring(0, 120));
+            ("forced_unid" == e &&
+              (elog("setWID forced_unid:" + o), (t.uniqueId = o)),
+              setCookie("WlmdIntakeData", JSON.stringify(t), 1));
+          }
+        }
+        function getWID(e) {
+          return (
+            (data = getStoredWID()),
+            data
+              ? (data[e] ?? data["__" + e] ?? "")
+              : (console.log("no WlmdIntakeData"), "")
+          );
+        }
+        function showIntakeFormModal() {
+          var e = document.getElementById("myModal-mdl");
+          ((e.style.transform = "translateY(0px)"),
+            (e.style.opacity = "1"),
+            (document.getElementById("intake_placement").style.height = "auto"),
+            (document.getElementById("myModal-mdl").style.height = "100%"),
+            document.getElementsByTagName("body")[0].classList.add("ovhidden"));
+        }
+        function showIntakeFormInline(e = !0) {
+          var o = document.querySelector(".hidden-form");
+          try {
+            ((o.style.display = "block"),
+              e
+                ? o.scrollIntoView({ behavior: "smooth" })
+                : o.scrollIntoView({}));
+          } catch (e) {
+            console.warn("hidden-form scrollIntoView error", e);
+          }
+        }
+        function closeFormModal() {
+          const e = document.getElementsByClassName("close-mdl")[0],
+            o = document.getElementById("myModal-mdl"),
+            t = document.getElementsByTagName("body")[0];
+          e &&
+            (elog("add the closeFormModal ..."),
+            (e.onclick = function () {
+              ((o.style.height = "0px;"),
+                (o.style.transform = "translateY(-2999px)"),
+                t.classList.remove("ovhidden"));
+            }));
+        }
+        function closeFormInline() {
+          return closeFormModal();
+        }
+        function isLaunchOp() {
+          var e,
+            o = !1,
+            t = new URLSearchParams(window.location.search),
+            n = operationToRun();
+          return (
+            "startintake" === n
+              ? (e = 1)
+              : "step_3" === n || "products" === n || "reselect" === n
+                ? (e = 3)
+                : "step_2" === n
+                  ? (e = 2)
+                  : "step_1" === n && (e = 1),
+            t.get("product") && setWID("product", t.get("product")),
+            e || (e = t.get("step")),
+            e && parseInt(e) > 0 && (o = !0),
+            o
+          );
+        }
+        function makeRandString(e) {
+          let o = "";
+          const t =
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+          let n = 0;
+          for (; n < e; )
+            ((o += t.charAt(Math.floor(62 * Math.random()))), (n += 1));
+          return o;
+        }
+        function getEverflowTrackingCookie() {
+          return getCookie("efcid");
+        }
+        function getTrackingCookie() {
+          return getCookie("wlmd_tracking_unid");
+        }
+        function forceTrackingCookie(e) {
+          return (
+            e || (e = makeRandString(10)),
+            wlmdSetCookie("wlmd_tracking_unid", e, 1),
+            e
+          );
+        }
+        function clickTrackingOperations() {
+          if (
+            (window.trackingInfo.loop++,
+            elog(
+              "START clickTrackingOperations loop " + window.trackingInfo.loop,
+            ),
+            window.trackingInfo.loop > 15 ||
+              "function" != typeof window.tracking_ready)
+          )
+            return (
+              (window.trackingInfo.finished = 1),
+              tracking_start(),
+              (window.trackingInfo.unid = forceTrackingCookie(!1)),
+              (window.trackingInfo.codeset = 1),
+              void elog("clickTrackingOperations loop>15. stop trying")
+            );
+          if (
+            (elog(
+              "clickTrackingOperations cont. loop " + window.trackingInfo.loop,
+            ),
+            window.trackingInfo.started)
+          ) {
+            if (
+              (elog("--ti-started"),
+              window.trackingInfo.finished || tracking_finished())
+            )
+              return (
+                elog("--ti-FINISHED, so wrap it up and forceTrackingCookie"),
+                (window.trackingInfo.finished = 1),
+                (window.trackingInfo.codeset = 1),
+                void forceTrackingCookie(window.trackingInfo.unid)
+              );
+          } else
+            (window.trackingInfo.ready || tracking_ready()) &&
+              (elog("--ti-ready"),
+              (window.trackingInfo.ready = 1),
+              tracking_start(),
+              (window.trackingInfo.started = 1));
+          (elog("ctop-loop " + window.trackingInfo.loop),
+            setTimeout(clickTrackingOperations, 200));
+        }
+        function tracking_finished() {
+          return (
+            !!window.trackingInfo.unid &&
+            ((window.trackingInfo.finished = 1), !0)
+          );
+        }
+        function updateJotform_when_ready() {
+          try {
+            clearTimeout(window.ujsto);
+          } catch (e) {}
+          window.trackingInfo.codeset
+            ? window.jotformIsReady
+              ? window.jotform_id
+                ? (elog(
+                    "updateJotform_when_ready - codeset && jotformIsReady - JOTFORM_ID:" +
+                      window.jotform_id,
+                  ),
+                  updateJotform(window.jotform_id, window.trackingInfo.unid),
+                  pollJotform(),
+                  handleJotformReadyCustomFunction())
+                : (elog(
+                    "..updateJotform_when_ready - no jotform_id yet. retry",
+                  ),
+                  (window.ujsto = setTimeout(updateJotform_when_ready, 200)))
+              : (elog("..updateJotform_when_ready - !jotformIsReady. retry"),
+                (window.ujsto = setTimeout(updateJotform_when_ready, 200)))
+            : (window.ujsto = setTimeout(updateJotform_when_ready, 200));
+        }
+        function handleJotformReadyCustomFunction() {
+          if ("function" == typeof window.custom_form_ready)
+            return custom_form_ready();
+          elog("handleJotformReadyCustomFunction - No custom_form_ready found");
+        }
+        function isJotformLoaded() {
+          var e = window.jotform_id,
+            o = document.getElementById(e);
+          return o
+            ? "1px" !== o.style.height ||
+                (elog("isJotformLoaded: height 1px"), !1)
+            : (elog("isJotformLoaded: no elem found with id " + e), !1);
+        }
+        function pollJotform() {
+          try {
+            clearTimeout(window.pjsto);
+          } catch (e) {}
+          isJotformLoaded()
+            ? elog("jotform IS loaded.")
+            : (elog("pollJotform gave false, retry in 1s"),
+              (window.pjsto = setTimeout(pollJotform, 1e3)));
+        }
+        function uniqueIdFieldOfIframe(e) {
+          return fieldOfIFrame("uniqueId", e);
+        }
+        function callerFieldOfIframe(e) {
+          var o = fieldOfIFrame("__caller", e);
+          return o || (o = fieldOfIFrame("caller_page", e));
+        }
+        function forcedUniqueIdFieldOfIframe(e) {
+          return fieldOfIFrame("forced_unid", e);
+        }
+        function trackingFieldOfIframe(e) {
+          return fieldOfIFrame("tracking_unid", e);
+        }
+        function trackingArgsFieldOfIframe(e) {
+          return fieldOfIFrame("__tracking_args", e);
+        }
+        function ifrFormObject(e) {
+          var o;
+          return e && e.formID
+            ? (o = e)
+            : e
+              ? (o = e.contentDocument
+                  ? e.contentDocument
+                  : e.document
+                    ? e.document
+                    : e)
+                ? (o.forms[0] ?? null)
+                : null
+              : void 0;
+        }
+        function myContentDoc() {
+          return window.jotform_id
+            ? (console.log("myContentDoc: " + window.jotform_id),
+              (ifr = document.getElementById(window.jotform_id)),
+              ifr.formID ? ifr : ifr.contentDocument || ifr.document || null)
+            : (elog("myContentDoc - no jotform_id yet. return false"), !1);
+        }
+        function jotformContentDocument() {
+          const e = document.getElementById(window.jotform_id);
+          return e && e.formID ? document : e.contentDocument;
+        }
+        function fieldOfIFrame(e, o) {
+          var t = ifrFormObject(o);
+          if (!t)
+            return (
+              elog("ERROR! in trackingFieldOfIframe, no ifrFormObject", 1),
+              null
+            );
+          var n = returnElementEndingIn(t, e);
+          return n || (elog("didnt find " + e + ", returning null."), null);
+        }
+        function updateJotform(e, o) {
+          var t = e,
+            n = window.document.getElementById(t);
+          (elog("updateJotform(" + e + ")"),
+            null !== n && "object" == typeof n
+              ? ((window.jotform_id = e),
+                elog("Now Setting in updateJotform:" + window.jotform_id),
+                (n.sandbox =
+                  "allow-forms allow-popups allow-scripts allow-top-navigation allow-same-origin"),
+                (window.IFR = n),
+                setupIntakeTracking())
+              : console.error(
+                  "No ifr object found in updateJotform. This should NEVER happen.",
+                ));
+        }
+        function setupIntakeTracking() {
+          var e = window.IFR;
+          if ((elog("setupIntakeTracking()"), !window.trackingInfo.codeset))
+            return (
+              elog("sit.not codeset yet", 1),
+              setTimeout(setupIntakeTracking, 100)
+            );
+          if (!ifrFormObject(e))
+            return (
+              elog("woah! no ifrFormObject", 0),
+              setTimeout(setupIntakeTracking, 500)
+            );
+          if (window.trackingInfo.codeset) {
+            (elog("sit.set UNID=" + window.trackingInfo.unid),
+              addToRecordQueue("unid", window.trackingInfo.unid));
+            try {
+              trackingFieldOfIframe(e).value = window.trackingInfo.unid;
+            } catch (e) {
+              console.warn("trackingFieldOfIframe not found?");
+            }
+            try {
+              uniqueIdFieldOfIframe(e).value = window.trackingInfo.unid;
+            } catch (e) {
+              (console.warn("uniqueIdFieldOfIframe cant be set:"),
+                console.warn(e));
+            }
+            try {
+              callerFieldOfIframe(e).value = urlNoHash();
+            } catch (e) {
+              console.warn("no caller field in form.");
+            }
+            if ("function" == typeof window.checkoutTrackingStringSite) {
+              const o = "checkoutTrackingStringSite",
+                t = checkoutTrackingStringSite();
+              addToRecordQueue(o, t);
+              try {
+                ((trackingArgsFieldOfIframe(e).value = t),
+                  setWID(o, t),
+                  elog(o + "=" + t + " set in trackArgs field"));
+              } catch (e) {
+                console.warn(e.message);
+              }
+            }
+          } else elog("---CODESET NOT TRUE--");
+          var o = new URLSearchParams(window.location.search).get("uniqueId");
+          o &&
+            (elog("setupIntakeTracking - set order-gen-uid:" + o, 1),
+            (window.forced_uniqueId = o));
+          var t = null;
+          if (
+            (window.forced_uniqueId &&
+              (elog(
+                "setupIntakeTracking - FORCE unid to " + window.forced_uniqueId,
+                1,
+              ),
+              addToRecordQueue("forced_uniqueId", window.forced_uniqueId),
+              (t = forcedUniqueIdFieldOfIframe(e))
+                ? (elog("found forcedField"),
+                  (t.value = window.forced_uniqueId))
+                : elog("setupIntakeTracking - DID NOT found forcedField"),
+              (t = uniqueIdFieldOfIframe(e))
+                ? ((t.value = window.forced_uniqueId),
+                  elog(
+                    "setupIntakeTracking - found unid Field and set to jotform uniqueId field to " +
+                      window.forced_uniqueId,
+                  ))
+                : elog(
+                    "setupIntakeTracking - DID NOT found unid Field in jotform",
+                  )),
+            activateFormEvents(e),
+            window.page_presets)
+          )
+            for (const e in window.page_presets)
+              (elog("setting page_preset " + e + "=" + page_presets[e]),
+                setJotformField(e, page_presets[e]));
+          elog("setupIntakeTracking finished");
+        }
+        function addPagePreset(e, o) {
+          ((window.page_presets[e] = o), setJotformField(e, o));
+        }
+        function urlNoHash() {
+          const e = window.location;
+          return e.origin + e.pathname + e.search;
+        }
+        function returnElementByName(e, o) {
+          var t,
+            n = e.elements;
+          for (t of n) if (t.name === o) return t;
+          return null;
+        }
+        function returnElementEndingIn(e, o) {
+          var t,
+            n,
+            r,
+            i = e.elements;
+          for (t of i)
+            if (
+              ((n = (r = t.name.length) - o.length),
+              t.name.toString().substring(n, r) === o)
+            )
+              return t;
+          return null;
+        }
+        async function logIntakeCompletion(e) {
+          const o =
+            "https://api.whitelabelmd.com/webhook/intake-completed-px/" +
+            directives.site_id +
+            "/";
+          return await postData(o, e).then(
+            (e) => (
+              elog(e),
+              "success" == e.status ||
+                "OK" == e.status ||
+                (console.warn("log failure: " + JSON.stringify(e)), !1)
+            ),
+          );
+        }
+        async function postData(e = "", o = {}, t = {}) {
+          t["Content-Type"] = "application/json";
+          return (
+            await fetch(e, {
+              method: "POST",
+              cache: "no-cache",
+              headers: t,
+              body: JSON.stringify(o),
+            })
+          ).json();
+        }
+        function formatValueWID(e, o) {
+          return (
+            "usState" === e || "state" === e
+              ? (o = returnStateCode(o))
+              : ("phone" !== e && "phoneNumber" !== e) ||
+                (o = o.replace(/\D/g, "")),
+            o
+          );
+        }
+        function betterName(e) {
+          const o = e.match(/^q[0-9]+_(.*)$/);
+          return o && o.length > 1 && o[1] ? o[1] : e;
+        }
+        function setJotformField(e, o) {
+          var t = fieldOfIFrame(e, window.IFR);
+          t && (t.value = o);
+        }
+        function setTriggerJotformField(e, o) {
+          var t = fieldOfIFrame(e, window.IFR);
+          if (t) {
+            t.value = o;
+            const e = new Event("change");
+            t.dispatchEvent(e);
+          }
+        }
+        function triggerJotformField(e) {
+          var o = fieldOfIFrame(e, window.IFR);
+          if (o) {
+            const e = new Event("change");
+            o.dispatchEvent(e);
+          }
+        }
+        function getJotformField(e) {
+          var o = fieldOfIFrame(e, window.IFR);
+          return o ? o.value : "";
+        }
+        function makeListenerField(e) {
+          elog("makeListenerField(" + e + ")");
+          const o = e.split("."),
+            t = o[0];
+          if (!t) return;
+          const n = betterName(t);
+          var r = ["__timer", "__next"];
+          if ("__timer" === n.substring(0, 7)) return !1;
+          if ("__next" === n.substring(0, 6)) return !1;
+          1 === o.length
+            ? ((o[1] = "change"),
+              ("phoneNumber[full]" !== n && "phoneNumber" !== n) ||
+                (elog("fieldName " + n + " , so blur event"), (o[1] = "blur")))
+            : elog("passed in change type on " + e + ": " + o[1]);
+          const i = o[1],
+            a = jotformContentDocument().querySelectorAll('[name="' + t + '"]');
+          for (var d of ((a && a[0]) ||
+            console.warn("makeListener, no field for " + e),
+          a))
+            (elog(n + ": " + d.name + "(" + d.id + ")"),
+              recordDefaultValue(d, n),
+              d.addEventListener(i, function () {
+                const e = n;
+                for (let o = 0; o < r.length; o++) {
+                  let t = r[o];
+                  if (e.substring(0, t.length) == t)
+                    return (elog("EH--SKIP on " + e), !1);
+                }
+                if (
+                  (elog("-- event " + i + " found on " + e),
+                  this.value && "0" !== this.value)
+                )
+                  window.userStartedFilling = !0;
+                else if (!window.userStartedFilling) return !1;
+                if (
+                  !window.directives ||
+                  !window.directives.flag_record_wlmd_leads
+                )
+                  return (elog("No flag_record_wlmd_leads"), !1);
+                if (!window.directives.site_id)
+                  return (console.warn("NO WLMD_SITE_ID?"), !1);
+                var o = this.value;
+                "checkbox" != this.type || this.checked || (o = "");
+                const t = {
+                  unid: window.trackingInfo.unid,
+                  name: e,
+                  q_name: this.name + "^" + this.id,
+                  value: o,
+                  max_step: window.max_step,
+                  url: window.location.href,
+                };
+                if (
+                  (setWID(t.name, formatValueWID(t.name, t.value)),
+                  !t.value && !window.started_filling)
+                )
+                  return (elog("No value for " + e + " so no record"), !1);
+                ((window.started_filling = !0), addToRecordQueue(t.q_name, t));
+              }));
+        }
+        function recordDefaultValue(e, o) {
+          if (!window.directives || !window.directives.flag_record_wlmd_leads)
+            return (elog("recordDefaultValue - No flag_record_wlmd_leads"), !1);
+          if (!window.directives.site_id)
+            return (console.warn("recordDefaultValue - NO WLMD_SITE_ID?"), !1);
+          if (non_default_fields.includes(o)) return !1;
+          var t = e.value;
+          if (
+            ("checkbox" != e.type || e.checked || (t = ""),
+            "radio" != e.type || e.checked || (t = ""),
+            !t)
+          )
+            return !1;
+          (elog("RDV: " + o + ", " + e.type + " => " + t), elog(e));
+          const n = {
+            unid: window.trackingInfo.unid,
+            name: o,
+            q_name: e.name + "^_default-" + e.id,
+            value: t,
+            max_step: 0,
+            url: window.location.href,
+          };
+          var r = getWID(n.name);
+          r !== formatValueWID(n.name, n.value)
+            ? (setWID(n.name, formatValueWID(n.name, n.value)),
+              addToRecordQueue(n.q_name, n),
+              elog("added default with " + JSON.stringify(n)))
+            : elog("SKIP logging default " + n.name + ", matching extv " + r);
+        }
+        function addToRecordQueue(e, o) {
+          window.recordQueue[e] = o;
+        }
+        function postQueuedData() {
+          if (!window.directives || !window.directives.site_id) return !1;
+          var e =
+            "https://api.whitelabelmd.com/webhook/form-fill/" +
+            window.directives.site_id +
+            "/" +
+            window.jotform_id +
+            "/";
+          const o = [],
+            t = JSON.parse(JSON.stringify(window.recordQueue));
+          for (var n in t) {
+            elog(
+              "--pushing recordQueue " +
+                n +
+                ": " +
+                JSON.stringify(window.recordQueue[n]),
+            );
+            let e = "";
+            ((e =
+              "object" == typeof window.recordQueue[n]
+                ? window.recordQueue[n]
+                : { name: n, q_name: n, value: window.recordQueue[n] }),
+              o.push(e),
+              delete window.recordQueue[n]);
+          }
+          o.length
+            ? (elog("postData " + o.length + " records to url=" + e),
+              postData(e, o).then(
+                (e) =>
+                  "success" == e.status ||
+                  "OK" == e.status ||
+                  (console.warn("log failure: " + JSON.stringify(e)), !1),
+              ))
+            : elog("no push no records");
+        }
+        function returnStateCode(e) {
+          const o = e.match(/\b[A-Z][A-Z]\b/g);
+          return o ? o[0] : e;
+        }
+        function isHidden(e) {
+          var o = window.getComputedStyle(e);
+          return null === e.offsetParent || "none" === o.display;
+        }
+        function pad(e, o) {
+          for (e = e.toString(); e.length < o; ) e = "0" + e;
+          return e;
+        }
+        function questionText(e, o) {
+          var t;
+          return (
+            (t = e.closest("jfCard-question")
+              ? questionTextCardStyle(e, o)
+              : questionTextFormStyle(e, o)),
+            elog("questionText returns: " + (t = pad(o, 2) + ": " + t.trim())),
+            t
+          );
+        }
+        function questionTextCardStyle(e, o) {
+          var t = "",
+            n = e.closest("jfCard-question"),
+            r = n.getElementsByTagName("label");
+          for (var i of r) isHidden(i) || (t += i.innerText + " ");
+          for (var i of (r = n.getElementsByTagName("p")))
+            isHidden(i) || (t += i.innerText + " ");
+          for (var i of (r = n.getElementsByTagName("span")))
+            isHidden(i) || (t += i.innerText + " ");
+          return t;
+        }
+        function questionTextFormStyle(e, o) {
+          var t = "",
+            n = e.closest(".form-section"),
+            r = n.getElementsByTagName("label");
+          for (var i of r) isHidden(i) || (t += i.innerText + " ");
+          for (var i of (r = n.getElementsByTagName("span")))
+            isHidden(i) || (t += i.innerText + " ");
+          return t;
+        }
+        function resetQuestionTimer() {
+          window.QuestionTime = Date.now();
+        }
+        function questionTimer() {
+          return Date.now() - window.QuestionTime;
+        }
+        function trackButtonClick(e, o, t, n) {
+          return function () {
+            window.ExploreElement = this;
+            var e =
+                jotformContentDocument().getElementsByClassName(
+                  "form-error-message",
+                ).length,
+              r = {
+                my_step: o,
+                total_steps: t,
+                question: questionText(this, o),
+                time_on: questionTimer(),
+                status: "init",
+                action: "next",
+              };
+            0 !== e
+              ? (elog(
+                  `${n} button on page ${o} was clicked but there were ${e} error(s) on the page so the user couldn't proceed.`,
+                ),
+                (r.status = "error"),
+                callGA(r))
+              : (elog(
+                  `${n} button on page ${o} was clicked and the user proceeded successfully`,
+                ),
+                "submit" === n && (r.action = "submit"),
+                (r.status = "success"),
+                o > window.max_step && (window.max_step = o),
+                callGA(r),
+                window.custom_step_tracking && custom_step_tracking(r),
+                resetQuestionTimer());
+          };
+        }
+        function getOffset(e) {
+          const o = e.getBoundingClientRect();
+          return { left: o.left + window.scrollX, top: o.top + window.scrollY };
+        }
+        function jumpToTop() {
+          console.log("called jumptotop");
+          let e = 0;
+          try {
+            let o = document.getElementById(window.jotform_id),
+              t = {};
+            o && (t = getOffset(o)) && t.top && (e = t.top);
+          } catch (e) {
+            console.warn("error getting top of form of: ", window.jotform_id);
+          }
+          window.scrollTo({ top: e });
+        }
+        function activateFormEvents(e) {
+          const o = jotformContentDocument();
+          var t = o.getElementsByTagName("form")[0].elements,
+            n = o.getElementsByClassName("form-pagebreak-back"),
+            r = o.getElementsByClassName("form-pagebreak-next"),
+            i = o.getElementsByClassName("forNext"),
+            a = o.getElementsByClassName("form-submit-button"),
+            d = 0,
+            c = r.length + a.length + i.length + 1;
+          elog("totalSteps: " + c);
+          for (let o = 0; o < i.length; o++)
+            (i[o].addEventListener(
+              "click",
+              trackButtonClick(e, d + 1, c, "next"),
+              !1,
+            ),
+              d++);
+          elog("after nextCards, offset=" + d);
+          for (let o = 0; o < r.length; o++)
+            (r[o].addEventListener(
+              "click",
+              trackButtonClick(e, d + 1, c, "next"),
+              !1,
+            ),
+              d++);
+          elog("after nextButtons, offset=" + d);
+          for (let o = 0; o < a.length; o++)
+            (a[o].addEventListener(
+              "click",
+              trackButtonClick(e, d + 1, c, "submit"),
+              !1,
+            ),
+              d++);
+          elog("after submitButtons, offset=" + d);
+          for (let o = 0; o < n.length; o++)
+            n[o].addEventListener(
+              "click",
+              trackButtonClick(e, o + 1, c, "back"),
+              !1,
+            );
+          if (
+            (elog("after backButtons(" + n.length + "), offset=" + d),
+            resetQuestionTimer(),
+            window.directives && window.directives.site_id)
+          ) {
+            window.jotform_id ||
+              ((window.jotform_id = getVariable("steps").step_1 ?? ""),
+              elog("SET NEW window.jotform_id: " + window.jotform_id));
+            for (let e = 0; e < t.length; e++)
+              try {
+                t[e].name && makeListenerField(t[e].name);
+              } catch (o) {
+                (console.warn("ERROR making question " + e, t[e]),
+                  console.error(o.message));
+              }
+          } else elog("no directives-site_id");
+        }
+        function doPageFormOnload() {
+          var e,
+            o = window.jotform_id;
+          const t = document.getElementById(o);
+          if (
+            (elog(
+              "doPageFormOnload() called, ifr=" +
+                (e = t ? ifrFormObject(t) : null),
+            ),
+            null === e || "object" != typeof e)
+          )
+            return (
+              elog("doPageFormOnload: no ifr yet with id:" + o),
+              window.LOOP_ATTEMPTS++,
+              window.LOOP_ATTEMPTS > 100
+                ? (console.error(
+                    "This page was never able to see id " +
+                      o +
+                      " and is giving up trying. Marking ready even though it actually probably failed.",
+                  ),
+                  void (window.jotformIsReady = !0))
+                : setTimeout(doPageFormOnload, 200)
+            );
+          (elog("got pageform in doPageOnload: " + e),
+            (window.jotformIsReady = !0));
+        }
+        function orderProcessingContext() {
+          return window.location.href;
+        }
+        function advanceForm(e, o) {
+          var t,
+            n = "";
+          const r =
+              window.directives.form_server ?? "https://forms.whitelabelmd.com",
+            i = window.directives.embed_add_args ?? "";
+          for (var a in (elog("advanceForm " + e), o))
+            ((t = o[a]),
+              "uniqueId" == a &&
+                window.forced_uniqueId &&
+                (t = window.forced_uniqueId),
+              (n += "&" + escape(a) + "=" + escape(t)));
+          ((window.jotform_id = e),
+            elog(
+              "advanceForm - embed_add_args = " +
+                window.directives.embed_add_args,
+            ));
+          var d = `${r}/${e}/?${i}&domain=` + urlNoHash() + n;
+          elog("advanceForm to next step newSrc: " + d, 1);
+          var c = document.getElementById("intake_placement"),
+            l = c.querySelector("iframe"),
+            s = document.createElement("iframe");
+          ((s.id = e),
+            (s.name = e),
+            (s.src = d),
+            (window.jotform_id = e),
+            c.removeChild(l),
+            c.appendChild(s),
+            (window.pageAdvanced = !0),
+            showIntakeForm(!1));
+        }
+        function nextStep(e, o) {
+          var t =
+            `${window.directives.form_server ?? "https://forms.whitelabelmd.com"}/${e}/?${window.directives.embed_add_args ?? ""}&domain=` +
+            urlNoHash() +
+            "&uniqueId=" +
+            escape(o) +
+            "&";
+          elog("Advance to next step newSrc: " + t, 1);
+          var n = document.getElementsByTagName("iframe")[0],
+            r = document.getElementById("intake_placement"),
+            i = document.createElement("iframe");
+          ((i.id = e),
+            (i.name = e),
+            (i.src = t),
+            (window.jotform_id = e),
+            r.removeChild(n),
+            r.appendChild(i),
+            (window.pageAdvanced = !0),
+            showIntakeForm(!1));
+        }
+        function removeAnyHash() {
+          "" !== location.href.toString() && (location.hash = "");
+        }
+        function autoProductStep(e, o) {
+          (elog("autoProductStep " + e), elog(o));
+          const t = o.product,
+            n = urlNoHash(),
+            r = o.uniqueId;
+          if (
+            (t || console.warn("ERROR, no product in " + JSON.stringify(o)),
+            window.directives && window.directives.site_id)
+          ) {
+            elog("postData url=" + i);
+            const o = {
+              unid: window.trackingInfo.unid,
+              domain: n,
+              submission: { uniqueId: r, domain: n, sku: t },
+            };
+            (setWID(o.name, formatValueWID(o.name, o.value)),
+              elog("+++doing the post"));
+            var i =
+              "https://api.whitelabelmd.com/answers/" +
+              window.wlmd_site_id +
+              "/" +
+              e +
+              "/submission";
+            postData(i, [o]).then(
+              (e) => (
+                (window.started_filling = !0),
+                elog(e),
+                elog(response.json()),
+                response.json()
+              ),
+            );
+          } else
+            (elog("WARNING: no wlmd_site_id? directives:", 1),
+              elog(window.directives, 1));
+        }
+        function calculateCheckoutUrl(e, o) {
+          var t;
+          const n = o.product;
+          return (
+            n
+              ? e[n]
+                ? (elog("LINKS[product]"), elog(e[n]), (t = e[n]))
+                : (elog("NO LINKS[product] for " + n),
+                  elog(e),
+                  (o.error_sku = n),
+                  (o.error_url = window.location.href),
+                  (o.error = "No link for product " + n),
+                  (t = Object.values(e)[0]),
+                  console.warn(
+                    "ERROR, checkout link is not set for sku " +
+                      n +
+                      ", error was logged and user sent to first available link: " +
+                      t,
+                  ))
+              : (elog("NO LINKS[product] for " + n),
+                elog(e),
+                (o.error_sku = "NO_SKU_PASSED"),
+                (o.error_url = window.location.href),
+                (o.error = "No product / sku passed to calculateCheckoutUrl"),
+                (t = Object.values(e)[0]),
+                console.warn(
+                  "ERROR, no product passed. Error was logged and user sent to first available link: " +
+                    t,
+                )),
+            t || (elog("NO URL FROM LINKS:" + n), elog(e)),
+            elog(t + ", data=" + JSON.stringify(o)),
+            (t = addArgsToCheckout(t, o))
+          );
+        }
+        function calculateReceiptUrl(e) {
+          const o = addArgsToOPU(window.directives.order_processing_url, e);
+          return (elog("calculateReceiptUrl AFTER REPLACE url=" + o), o);
+        }
+        async function proceedToCheckout(e, o) {
+          ((url = calculateCheckoutUrl(e, o)),
+            elog("calculateCheckoutUrl AFTER REPLACE url=" + url),
+            (o.next_step = "checkout"),
+            (o.next_url = url));
+          await logIntakeCompletion(o);
+          window.location.href = url;
+        }
+        async function proceedToCheckoutReturnable(e, o) {
+          ((url = calculateCheckoutUrl(e, o)),
+            elog("calculateCheckoutUrl AFTER REPLACE url=" + url),
+            (o.next_step = "checkout"),
+            (o.next_url = url));
+          await logIntakeCompletion(o);
+          window.location.assign(url);
+        }
+        async function proceedToReceipt(e) {
+          const o = calculateReceiptUrl(e);
+          ((e.next_step = "receipt"), (e.next_url = o));
+          await logIntakeCompletion(e);
+          window.location.href = o;
+        }
+        function addArgsToCheckout(e, o) {
+          if ((elog("addArgsToCheckout fired"), !e))
+            return (
+              console.warn("ERROR No url passed to addArgsToCheckout"),
+              ""
+            );
+          if (
+            (window.directives &&
+              window.directives.default_checkout_args &&
+              (e.indexOf("?") >= 0
+                ? (e += "&" + window.directives.default_checkout_args)
+                : (e += "?" + window.directives.default_checkout_args)),
+            "function" == typeof window.checkoutTrackingString)
+          ) {
+            elog("--found checkoutTrackingString function.");
+            const o = checkoutTrackingString();
+            (elog("checkoutTrackingString() returned " + o),
+              e.indexOf("?") >= 0 ? (e += "&" + o) : (e += "?" + o),
+              elog("--added str " + o + ", url is now " + e));
+          } else elog("--NO checkoutTrackingString function found.");
+          var t = window.top.location.href.split("#")[0];
+          return (e = (e = (e = (e = e.replace(
+            "{product}",
+            o.product ?? "",
+          )).replace("{uniqueId}", o.uniqueId ?? "")).replace(
+            "{cdata}",
+            compiledUserdata(o),
+          )).replace("{rpage}", escape(t)));
+        }
+        function compiledUserdata(e) {
+          var o = "";
+          const t = {};
+          for (var n in wid_key)
+            void 0 !== e && void 0 !== e[n] && e[n]
+              ? (elog("key " + n + " in overdata:" + e[n]), (t[n] = e[n]))
+              : wid_key[n] && getWID(wid_key[n])
+                ? ((t[n] = getWID(wid_key[n])),
+                  elog("key " + n + " in wid_key[key]" + t[n]))
+                : elog("no, key " + n);
+          return (
+            (o = objectToQueryString(t)),
+            "function" == typeof window.siteAdditionalUserData &&
+              ((o += "&" + window.siteAdditionalUserData()),
+              elog("siteAdditional so cstr is now: ", JSON.stringify(o))),
+            o ? btoa(o) : ""
+          );
+        }
+        function objectToQueryString(e, o = "") {
+          const t = [];
+          for (const n in e)
+            if (e.hasOwnProperty(n)) {
+              const r = e[n],
+                i = o
+                  ? `${o}[${encodeURIComponent(n)}]`
+                  : encodeURIComponent(n);
+              if (null == r) continue;
+              Array.isArray(r)
+                ? r.forEach((e, o) => {
+                    const n = `${i}[${o}]`;
+                    "object" == typeof e && null !== e
+                      ? t.push(objectToQueryString(e, n))
+                      : t.push(`${n}=${encodeURIComponent(String(e))}`);
+                  })
+                : "object" == typeof r
+                  ? t.push(objectToQueryString(r, i))
+                  : t.push(`${i}=${encodeURIComponent(String(r))}`);
+            }
+          return t.filter((e) => e).join("&");
+        }
+        function userSelectedProduct() {
+          var e;
+          return (e = new URLSearchParams(window.location.search).get(
+            "product",
+          ))
+            ? e
+            : wid_key.product && getWID(wid_key.product)
+              ? getWID(wid_key.product)
+              : (e = getJotformField("sku")) ||
+                  (e = getJotformField("productRequested"))
+                ? (setWID("product", e), e)
+                : "";
+        }
+        function operationToRun() {
+          var e,
+            o = window.location.hash.split("#").pop().split("|");
+          if (
+            (elog(window.location.hash),
+            o[0] && elog((e = o[0].replace(/^#+/, ""))),
+            !e)
+          ) {
+            e = new URLSearchParams(window.location.search).get("op");
+          }
+          return e;
+        }
+        function handleFormHashControl() {
+          var e = operationToRun();
+          const o = getVariable("steps");
+          if ((elog("in handleFormHashControl, " + e), !e))
+            return (removeAnyHash(), !1);
+          var t = window.location.hash.split("#").pop().split("|");
+          const n = {
+            uniqueId: t[1],
+            product: t[2] ?? "",
+            intake_state: t[3] ?? "",
+            client_ip: window.client_ip,
+          };
+          if (
+            (window.directives.sku_append &&
+              n.product &&
+              (elog("Append to data[product]"),
+              (n.product += "" + window.directives.sku_append ?? ""),
+              elog(n.product)),
+            "step_2" === e)
+          )
+            return (
+              (window.mystage = "2"),
+              advanceForm(o.step2, n),
+              removeAnyHash(),
+              myLaunch(),
+              !0
+            );
+          if ("step_3" === e) {
+            window.mystage = "3";
+            var r = userSelectedProduct();
+            return (
+              !r &&
+                window.directives &&
+                window.directives.external_product_selection &&
+                (r = "EXTERNAL"),
+              r
+                ? (setWID("product", r),
+                  (n.product = r),
+                  autoProductStep(o.step3, n),
+                  proceedToCheckout(o.checkout, n),
+                  !0)
+                : ("function" == typeof window.step3Action
+                    ? step3Action(n)
+                    : advanceForm(o.step3, n),
+                  removeAnyHash(),
+                  myLaunch(),
+                  !0)
+            );
+          }
+          return "checkout" === e
+            ? ((window.mystage = "3"),
+              "function" == typeof window.checkoutAction
+                ? checkoutAction(n)
+                : proceedToCheckout(o.checkout, n),
+              !0)
+            : ("complete" === e &&
+                ((window.mystage = "4"), proceedToReceipt(n)),
+              !1);
+        }
+        function setVariable(e, o) {
+          window.wlmdvar[e] = o;
+        }
+        function getVariable(e) {
+          return window.wlmdvar[e]
+            ? window.wlmdvar[e]
+            : !!window[e] && window[e];
+        }
+        function handleLaunches() {
+          try {
+            window.handleLaunches_sto &&
+              clearTimeout(window.handleLaunches_sto);
+          } catch (e) {
+            (console.warn("handleLaunches warning."), console.warn(e));
+          }
+          if (!window.jotformIsReady) {
+            const e = getVariable("steps");
+            if (void 0 === e || !e || e.step1)
+              return void (window.handleLaunches_sto = setTimeout(
+                handleLaunches,
+                100,
+              ));
+            elog("--handleLaunches - No step1 form to load so stop trying.");
+          }
+          (elog("handleLaunches called."),
+            isLaunchOp() &&
+              ("function" == typeof window.myLaunch
+                ? (elog("myLaunch function exists to handle launch."),
+                  myLaunch())
+                : elog("no myLaunch function so nothing to do")),
+            elog(" EOF handleLaunches."));
+        }
+        function getPageJotformIframe() {
+          for (
+            var e, o = document.getElementsByTagName("iframe"), t = !1, n = 0;
+            n < o.length;
+            n++
+          ) {
+            if ("jotform" === (e = o[n].id).toLowerCase().substring(0, 7)) {
+              ((t = o[n]),
+                elog("Found iframe through tagname called jotform: " + e));
+              break;
+            }
+            if (e === window.jotform_id) {
+              ((t = o[n]),
+                elog("Found iframe through tagname matching id:" + e));
+              break;
+            }
+            elog("Not for frame index# " + n + ", id=" + e);
+          }
+          return t;
+        }
+        function actionIsFirstTime(e, o, t, n) {
+          const r = e + "-" + o + "-" + t + "-" + n;
+          return (
+            window.steps_tracked || (window.steps_tracked = {}),
+            !window.steps_tracked[r] && ((window.steps_tracked[r] = 1), !0)
+          );
+        }
+        function callGA(e) {
+          if (!window.directives || !window.directives.flag_ga_track_questions)
+            return (
+              elog("callGA ga_track_questions not on. PARAMS:"),
+              elog(e),
+              !1
+            );
+          try {
+            if (
+              "back" === e.action ||
+              "error" === e.status ||
+              actionIsFirstTime(e.part, e.status, e.action, e.my_step)
+            ) {
+              var o = {
+                event: "callGA",
+                action: e.action,
+                my_step: e.my_step,
+                total_steps: e.total_steps,
+                status: e.status,
+                time_on: e.time_on,
+                question: e.question.substring(0, 100),
+                client_ip: window.client_ip ?? "0.0.0.0",
+              };
+              window.dataLayer
+                ? (dataLayer.push(o), elog("callGA sent:"), elog(o))
+                : (elog("callGA no dataLayer but would have sent:"), elog(o));
+            } else
+              elog(
+                "callGA no dataLayer.push - not-first-time: " +
+                  e.part +
+                  ", " +
+                  e.status +
+                  ", " +
+                  e.action +
+                  ", " +
+                  e.my_step,
+              );
+          } catch (e) {
+            return (console.warn("callGA Error running dataLayer.push", e), !1);
+          }
+          return !0;
+        }
+        function wlmdSetCookieTldMonths(e, o, t) {
+          var n = new Date();
+          n.setMonth(n.getMonth() + t);
+          var r = window.location.hostname;
+          ((r = r.substring(r.lastIndexOf(".", r.lastIndexOf(".") - 1) + 1)),
+            (document.cookie =
+              e +
+              "=" +
+              JSON.stringify(o) +
+              ";expires=" +
+              n +
+              ";domain=" +
+              r +
+              ";path=/"));
+        }
+        function getCookie(e) {
+          let o = e + "=",
+            t = decodeURIComponent(document.cookie).split(";");
+          for (let e = 0; e < t.length; e++) {
+            let n = t[e];
+            for (; " " == n.charAt(0); ) n = n.substring(1);
+            if (0 == n.indexOf(o)) return n.substring(o.length, n.length);
+          }
+          return "";
+        }
+        function wlmdSetCookie(e, o, t) {
+          var n = e + "=" + encodeURIComponent(o) + ";path=/";
+          ("number" == typeof t && (n += "; max-age=" + 24 * t * 60 * 60),
+            (document.cookie = n));
+        }
+        function setCookie(e, o, t) {
+          return wlmdSetCookie(e, o, t);
+        }
+        function myLaunch() {
+          if (!window.jotformIsReady)
+            return (
+              elog("in myLaunch, jotform not ready yet"),
+              setTimeout("myLaunch", 100)
+            );
+          elog("got jir. try myBtn-mdl.click()");
+          try {
+            document.getElementById("myBtn-mdl").click();
+          } catch (e) {
+            console.warn("couldnot myBtn-mdl click:", e);
+          }
+        }
+        function domLoadedModal() {
+          for (
+            var e = document.getElementsByTagName("body")[0],
+              o = document.getElementById("myModal-mdl"),
+              t = document.getElementsByClassName("mybtnmdl"),
+              n = function () {
+                (elog("..did callModal"),
+                  (o.style.transform = "translateY(0px)"),
+                  (o.style.height = "auto"),
+                  e.classList.add("ovhidden"),
+                  setTimeout("showIntakeForm", 100));
+              },
+              r = 0;
+            r < t.length;
+            r++
+          )
+            t[r].addEventListener("click", n, !1);
+          (handleFormHashControl()
+            ? elog("dom load handleFormHashControl() returned true.")
+            : isLaunchOp() &&
+              (elog("isLaunchOp is true so do myLaunch"), myLaunch()),
+            document.getElementById("myBtn-mdl") &&
+              (document.getElementById("myBtn-mdl").onclick = function () {
+                showIntakeForm();
+              }));
+        }
+        function domLoadedIntake() {
+          var e = document.querySelectorAll(".show-form"),
+            o = document.querySelector(".hidden-form"),
+            t = document.querySelector(".close-form");
+          (e.forEach(function (e) {
+            e.addEventListener("click", function () {
+              showIntakeForm();
+            });
+          }),
+            t &&
+              t.addEventListener("click", function () {
+                o.style.display = "none";
+              }));
+        }
+        ((window.userStartedFilling = !1),
+          (window.max_step = 0),
+          (window.recordQueue = {}),
+          (window.trackingInfo = {
+            loop: 0,
+            ready: 0,
+            started: 0,
+            finished: 0,
+            codeset: 0,
+            unid: "",
+          }),
+          setInterval(postQueuedData, 1e3),
+          (window.wlmdvar = {}),
+          (window.handleLaunches_sto = !1),
+          window.addEventListener("hashchange", function () {
+            (elog("hashchange event"),
+              handleFormHashControl() ||
+                (elog("hashchange, so handleLaunches"),
+                handleLaunches(),
+                elog(
+                  "hashchange listener triggered, but no hashchange or launch op.",
+                )));
+          }),
+          handleLaunches(),
+          (window.handleIFrameMessage = function (e) {
+            if ("object" != typeof e.data) {
+              var o = e.data.split(":");
+              if (
+                (o.length > 2
+                  ? (iframe = window.document.getElementById(o[o.length - 1]))
+                  : (iframe = window.document.getElementById("JotFormIFrame")),
+                (null !== iframe && "object" == typeof iframe) ||
+                  (iframe = getPageJotformIframe()),
+                null === iframe || "object" != typeof iframe)
+              )
+                return (
+                  elog("Failed to pull an iframe got type: " + typeof iframe),
+                  void elog(
+                    "ERROR in handleIFrameMessage - No iframe to handle args: " +
+                      JSON.stringify(o),
+                  )
+                );
+              switch (o[0]) {
+                case "scrollIntoView":
+                  iframe.scrollIntoView("");
+                  break;
+                case "setHeight":
+                  ((iframe.style.height = o[1] + "px"),
+                    !isNaN(o[1]) &&
+                      parseInt(iframe.style.minHeight) > parseInt(o[1]) &&
+                      (iframe.style.minHeight = o[1] + "px"));
+                  break;
+                case "collapseErrorPage":
+                  iframe.clientHeight > window.innerHeight &&
+                    (iframe.style.height = window.innerHeight + "px");
+                  break;
+                case "reloadPage":
+                  window.location.reload();
+                  break;
+                case "loadScript":
+                  if (
+                    !window.isPermitted(e.origin, [
+                      "jotform.com",
+                      "jotform.pro",
+                    ])
+                  ) {
+                    elog("Origin not permitted:" + e.origin);
+                    break;
+                  }
+                  var t = o[1];
+                  o.length > 3 && (t = o[1] + ":" + o[2]);
+                  var n = document.createElement("script");
+                  ((n.src = t),
+                    (n.type = "text/javascript"),
+                    document.body.appendChild(n));
+                  break;
+                case "exitFullscreen":
+                  window.document.exitFullscreen
+                    ? window.document.exitFullscreen()
+                    : window.document.mozCancelFullScreen ||
+                        window.document.mozCancelFullscreen
+                      ? window.document.mozCancelFullScreen()
+                      : window.document.webkitExitFullscreen
+                        ? window.document.webkitExitFullscreen()
+                        : window.document.msExitFullscreen &&
+                          window.document.msExitFullscreen();
+              }
+              if (
+                "contentWindow" in iframe &&
+                "postMessage" in iframe.contentWindow
+              ) {
+                var r = {
+                  docurl: encodeURIComponent(document.URL),
+                  referrer: encodeURIComponent(document.referrer),
+                };
+                iframe.contentWindow.postMessage(
+                  JSON.stringify({ type: "urls", value: r }),
+                  "*",
+                );
+              } else
+                (elog("1395: " + iframe.contentWindow ?? !1),
+                  elog(typeof iframe.contentWindow.postMessage),
+                  elog(typeof iframe.contentWindow),
+                  elog(e.origin));
+            }
+          }),
+          (window.isPermitted = function (e, o) {
+            var t = document.createElement("a");
+            t.href = e;
+            var n = t.hostname,
+              r = !1;
+            if (void 0 !== n)
+              return (
+                o.forEach(function (e) {
+                  (n.slice(-1 * e.length - 1) !== ".".concat(e) && n !== e) ||
+                    (r = !0);
+                }),
+                r
+              );
+          }),
+          window.addEventListener
+            ? window.addEventListener("message", handleIFrameMessage, !1)
+            : window.attachEvent &&
+              window.attachEvent("onmessage", handleIFrameMessage));
+      </script>
+      <script>
+        /* set sku here, if chosen */
+        window.page_presets = {
+          productRequested: "",
+        };
+        window.page_presets["caller_page"] = urlNoHash(); //window.location.hostname + window.location.pathname + window.location.search;
+      </script>
+      <script>
+        function checkoutTrackingString() {
+          var ret = "";
+          var tmp = "";
+
+          if (typeof checkoutTrackingStringSite === "function") {
+            tmp = checkoutTrackingStringSite();
+            if (tmp) {
+              if (ret) {
+                ret += "&" + tmp;
+              } else {
+                ret = tmp;
+              }
+            }
+          }
+          return ret;
+        }
+      </script>
+      <style>
+        #intake_placement iframe {
+          min-width: 100% !important;
+        }
+        #myModal-mdl {
+          z-index: 9999999999999999 !important;
+        }
+        #intake_placement iframe {
+          min-width: 100% !important;
+        }
+      </style>
+      <!--BEGIN settings-header_html -->
+      <style>
+        #intake_placement iframe {
+          min-width: 100% !important;
+        }
+        #myModal-mdl {
+          z-index: 9999999999999999 !important;
+        }
+      </style>
+      <style>
+        #intake_placement iframe {
+          min-width: 100% !important;
+        }
+      </style>
+      <style>
+        #intake_placement iframe {
+          background-color: white !important;
+        }
+      </style>
+      <script>
+        function checkoutTrackingString() {
+          var ret = "";
+
+          return ret;
+        }
+      </script>
+      <!-- no wlmd_cfg_tracking_args: "" -->
+      <!-- END  settings-header_html -->
+      <!-- * End snippet by: wlmdHeaderSnippet -->
+    </head>
+    <body>
+      <!-- WLMD BEGIN wlmdInpageEmbed -->
+      <script>
+        function showIntakeForm() {
+          return showIntakeFormInline();
+        }
+        function myCloseActions() {
+          elog("nothing to do for myCloseActions");
+        }
+      </script>
+
+      <!-- WLMD BEGIN wlmdIntakeEmbed -->
+      <div class="form" id="intake_placement">
+        <script type="text/javascript">
+          setVariable("steps", {
+            step1: "260405023232945",
+            checkout: {
+              "SEMA-0.5MG-30-D": "https:\/\/checkout.fmmeds.com\/?id=2",
+              "SEMA-0.5MG-30-D-12M": "https:\/\/checkout.fmmeds.com\/?id=34",
+              "SEMA-0.5MG-30-D-6M": "https:\/\/checkout.fmmeds.com\/?id=28",
+              "SEMA-1.5MG-30-12B": "https:\/\/checkout.fmmeds.com\/?id=36",
+              "SEMA-1.5MG-30-1B": "https:\/\/checkout.fmmeds.com\/?id=4",
+              "SEMA-1.5MG-30-6B": "https:\/\/checkout.fmmeds.com\/?id=30",
+              "SEMA-12-INJ": "https:\/\/checkout.fmmeds.com\/?id=33",
+              "SEMA-1MG-30-12B": "https:\/\/checkout.fmmeds.com\/?id=35",
+              "SEMA-1MG-30-1B": "https:\/\/checkout.fmmeds.com\/?id=3",
+              "SEMA-1MG-30-6B": "https:\/\/checkout.fmmeds.com\/?id=29",
+              "SEMA-2.5MG-30-12B": "https:\/\/checkout.fmmeds.com\/?id=38",
+              "SEMA-2.5MG-30-1B": "https:\/\/checkout.fmmeds.com\/?id=6",
+              "SEMA-2.5MG-30-6B": "https:\/\/checkout.fmmeds.com\/?id=32",
+              "SEMA-2MG-30-12B": "https:\/\/checkout.fmmeds.com\/?id=37",
+              "SEMA-2MG-30-1B": "https:\/\/checkout.fmmeds.com\/?id=5",
+              "SEMA-2MG-30-6B": "https:\/\/checkout.fmmeds.com\/?id=31",
+              "SEMA-6-INJ": "https:\/\/checkout.fmmeds.com\/?id=27",
+              "Semaginj-CR1": "https:\/\/checkout.fmmeds.com\/?id=1",
+              "Semaginj-CR1-12M": "https:\/\/checkout.fmmeds.com\/?id=4",
+              "Semaginj-CR1-1M": "https:\/\/checkout.fmmeds.com\/?id=1",
+              "Semaginj-CR1-3M": "https:\/\/checkout.fmmeds.com\/?id=2",
+              "Semaginj-CR1-6M": "https:\/\/checkout.fmmeds.com\/?id=3",
+              "SG-MAINT-S1-A": "https:\/\/checkout.fmmeds.com\/?id=13",
+              "SG-MAINT-S2-A": "https:\/\/checkout.fmmeds.com\/?id=14",
+              "SG-MAINT-S3-A": "https:\/\/checkout.fmmeds.com\/?id=15",
+              "SG-MAINT-S4-A": "https:\/\/checkout.fmmeds.com\/?id=16",
+              "SG-MAINT-S5-A": "https:\/\/checkout.fmmeds.com\/?id=17",
+              "SG-MAINT-S6-A": "https:\/\/checkout.fmmeds.com\/?id=18",
+              "SG-STARTER-3M-A": "https:\/\/checkout.fmmeds.com\/?id=19",
+              "TIRZ-10MG-30-12B": "https:\/\/checkout.fmmeds.com\/?id=49",
+              "TIRZ-10MG-30-1B": "https:\/\/checkout.fmmeds.com\/?id=10",
+              "TIRZ-10MG-30-6B": "https:\/\/checkout.fmmeds.com\/?id=43",
+              "TIRZ-12-INJ": "https:\/\/checkout.fmmeds.com\/?id=45",
+              "TIRZ-12.5MG-30-12B": "https:\/\/checkout.fmmeds.com\/?id=50",
+              "TIRZ-12.5MG-30-1B": "https:\/\/checkout.fmmeds.com\/?id=11",
+              "TIRZ-12.5MG-30-6B": "https:\/\/checkout.fmmeds.com\/?id=44",
+              "TIRZ-15MG-30-1B": "https:\/\/checkout.fmmeds.com\/?id=12",
+              "TIRZ-2.5MG-30-1B": "https:\/\/checkout.fmmeds.com\/?id=7",
+              "TIRZ-5MG-30-12B": "https:\/\/checkout.fmmeds.com\/?id=47",
+              "TIRZ-5MG-30-1B": "https:\/\/checkout.fmmeds.com\/?id=8",
+              "TIRZ-5MG-30-6B": "https:\/\/checkout.fmmeds.com\/?id=41",
+              "TIRZ-6-INJ": "https:\/\/checkout.fmmeds.com\/?id=39",
+              "TIRZ-7.5MG-30-12B": "https:\/\/checkout.fmmeds.com\/?id=48",
+              "TIRZ-7.5MG-30-1B": "https:\/\/checkout.fmmeds.com\/?id=9",
+              "TIRZ-7.5MG-30-6B": "https:\/\/checkout.fmmeds.com\/?id=42",
+              "TIRZ-CR1-10-1M": "https:\/\/checkout.fmmeds.com\/?id=4",
+              "TIRZ-CR1-10-3M": "https:\/\/checkout.fmmeds.com\/?id=1",
+              "TIRZ-CR1-10-6M": "https:\/\/checkout.fmmeds.com\/?id=2",
+              "TIRZ-CR1-12.5-1M": "https:\/\/checkout.fmmeds.com\/?id=3",
+              "TIRZ-CR1-12.5-3M": "https:\/\/checkout.fmmeds.com\/?id=4",
+              "TIRZ-CR1-12.5-6M": "https:\/\/checkout.fmmeds.com\/?id=1",
+              "TIRZ-CR1-12M": "https:\/\/checkout.fmmeds.com\/?id=4",
+              "TIRZ-CR1-15-1M": "https:\/\/checkout.fmmeds.com\/?id=2",
+              "TIRZ-CR1-15-3M": "https:\/\/checkout.fmmeds.com\/?id=3",
+              "TIRZ-CR1-15-6M": "https:\/\/checkout.fmmeds.com\/?id=4",
+              "TIRZ-CR1-1M": "https:\/\/checkout.fmmeds.com\/?id=1",
+              "TIRZ-CR1-3M": "https:\/\/checkout.fmmeds.com\/?id=2",
+              "TIRZ-CR1-6M": "https:\/\/checkout.fmmeds.com\/?id=3",
+              "TIRZ-CR1-7.5-1M": "https:\/\/checkout.fmmeds.com\/?id=1",
+              "TIRZ-CR1-7.5-3M": "https:\/\/checkout.fmmeds.com\/?id=2",
+              "TIRZ-CR1-7.5-6M": "https:\/\/checkout.fmmeds.com\/?id=3",
+              "TZ-MAINT-T1-A": "https:\/\/checkout.fmmeds.com\/?id=21",
+              "TZ-MAINT-T2-A": "https:\/\/checkout.fmmeds.com\/?id=22",
+              "TZ-MAINT-T3-A": "https:\/\/checkout.fmmeds.com\/?id=23",
+              "TZ-MAINT-T4-A": "https:\/\/checkout.fmmeds.com\/?id=24",
+              "TZ-MAINT-T5-A": "https:\/\/checkout.fmmeds.com\/?id=25",
+              "TZ-MAINT-T6-A": "https:\/\/checkout.fmmeds.com\/?id=26",
+              "TZ-STARTER-3M-A": "https:\/\/checkout.fmmeds.com\/?id=20",
+              "ZEP-PROG-3M": "https:\/\/checkout.fmmeds.com\/?id=51",
+            },
+          });
+          const steps = getVariable("steps");
+          var urlParams = new URLSearchParams(window.location.search); //get all parameters
+          var tuid = urlParams.get("step");
+          if (!tuid) {
+            tuid = "1";
+          }
+          window.jotform_id = steps["step" + tuid];
+
+          window.mystage = "1";
+          window.be_quiet = true;
+          window.LOOP_ATTEMPTS = 0;
+          window.client_ip = "";
+          window.forced_uniqueId = "";
+          window.directives = {
+            id: "1",
+            is_default: "1",
+            s3_bucket_name: "static-v1-fmmeds",
+            cloudfront_distribution_id: "E1938DMNO2WI54",
+            default_checkout_args:
+              "uniqueId={uniqueId}&product={product}&cdata={cdata}&rpage={rpage}",
+            intake_js_include: "\/FORMDEMO\/common\/wlmd-intake-default.js",
+            header_html:
+              '<style>#intake_placement iframe {\n  min-width: 100% !important;\n}\n#myModal-mdl {\nz-index: 9999999999999999 !important;\n}\n<\/style><style>#intake_placement iframe {min-width: 100% !important;}<\/style><style>#intake_placement iframe {background-color: white !important;}<\/style><script>function checkoutTrackingString() {\n        var ret = "";\n        \n        return ret; \n    }<\/script><!-- no wlmd_cfg_tracking_args: "" -->',
+            flag_track_ga_questions: "0",
+            flag_record_wlmd_leads: "0",
+            order_processing_url: "\/order-processing\/",
+            receipt_url: "\/order-receipt\/",
+            ga_setup_accounts: [
+              window.location.hostname.indexOf("pay.") === 0
+                ? "GTM-P7GCSF95"
+                : "GTM-NRKS3JKX",
+            ],
+            fb_setup_accounts: null,
+            embed_add_args: "nojump&",
+            tracking_args: "",
+            inserted: "2024-11-28 13:27:13",
+            updated: "2024-11-28 13:27:13",
+            notes: "Version  initial setup.",
+            directives_id: "1",
+            version: "DEFAULT",
+            categories: {
+              weight_loss: "1",
+              "weight_loss-checkin": "2",
+              contact_us: "3",
+              preselection_weightloss: "4",
+              weight_loss_order_first: "5",
+              product_selection: "6",
+            },
+            intake_acct_type: "jotform",
+            site_id: "211",
+          };
+
+          function addUrlWidWhenReady() {
+            if (typeof window.addUrlWidKeys !== "function") {
+              console.warn(
+                "WARNING: addUrlWidWhenReady addUrlWidKeys not a function (yet).",
+              );
+              setTimeout(addUrlWidWhenReady, 100);
+            } else {
+              addUrlWidKeys();
+              // console.log("finished addUrlWidKeys");
+            }
+          }
+          function pageStarter() {
+            if (typeof doPageFormOnload === "function") {
+              // ok!
+            } else {
+              console.log(
+                "functions (doPageFormOnload) not loaded yet. one moment!",
+              );
+              return setTimeout(pageStarter, 100);
+            }
+            addUrlWidWhenReady();
+            if (window.jotform_id) {
+              doPageFormOnload();
+              updateJotform_when_ready();
+            } else {
+              window.jotformIsReady = true;
+              elog(
+                "NOTE: no step1 jotform_id so nothing to updateJotform_when_ready, and skipped it.",
+              );
+              //alert("wait");
+            }
+          }
+          function setIp() {
+            fetch("https://api.whitelabelmd.com/answers/myip/lHJGqgqw34").then(
+              (data) => (window.client_ip = data.ip) || elog(data.ip),
+            );
+          }
+          setIp();
+          function hostedIntakeCtrlScript() {
+            return window.location.origin + "/ctrl/";
+          }
+          pageStarter();
+        </script>
+        <script
+          id="jfef"
+          type="text/javascript"
+          src="https://forms.whitelabelmd.com/jsform/260405023232945?nojump&"
+        ></script>
+      </div>
+      <!-- BEGIN _postFormScript-->
+      <script>
+        function addListenersWhenFuncExist() {
+          if (typeof window.domLoadedModal === "function") {
+            elog("add EventListeners", 0);
+            document.addEventListener("DOMContentLoaded", domLoadedModal);
+            document.addEventListener("DOMContentLoaded", domLoadedIntake);
+          } else {
+            elog("wait for domLoadedModal", 1);
+            setTimeout(addListenersWhenFuncExist, 100);
+          }
+        }
+        function setupModalButtons() {
+          var count = 0;
+          if (document.getElementById("myBtn-mdl")) {
+            document.getElementById("myBtn-mdl").onclick = function () {
+              showIntakeForm();
+              //document.getElementById("intake_form_area").style.display="block";
+            };
+            count++;
+          }
+          const BUTTONS = document.getElementsByClassName("mybtnmdl");
+          // console.log(BUTTONS);
+          for (let index = 0; index < BUTTONS.length; ++index) {
+            BUTTONS[index].addEventListener("click", showIntakeForm);
+            count++;
+          }
+          if (count == 0) {
+            setTimeout(setupModalButtons, 200);
+          }
+        }
+        window.addEventListener("load", (event) => {
+          addListenersWhenFuncExist();
+          setupModalButtons();
+        });
+      </script>
+      <!-- END _postFormScript-->
+
+      <!-- WLMD - END wlmdIntakeEmbed -->
+
+      <!-- WLMD END wlmdInpageEmbed -->
+
+      <script>
+        function awaitCTO() {
+          if (typeof clickTrackingOperations === "function") {
+            return clickTrackingOperations();
+          }
+
+          setTimeout(awaitCTO, 300);
+        }
+        awaitCTO();
+        if (document.getElementById("myBtn-mdl")) {
+          document.getElementById("myBtn-mdl").onclick = function () {
+            showIntakeForm();
+            //document.getElementById("intake_form_area").style.display="block";
+          };
+        }
+        try {
+          myCloseActions();
+        } catch (e) {
+          // console.log(e.message);
+        }
+      </script>
+      <!-- * End snippet by: wlmdFooterSnippet -->
+    </body>
+  </html>
+</html>
