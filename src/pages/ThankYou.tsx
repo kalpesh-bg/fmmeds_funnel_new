@@ -237,7 +237,7 @@ const ThankYou = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    const url = `https://www.fmmeds.com/onboarding.html?usState=${orderData.address.state} (${stateMap[orderData.address.state]})&fullName[first]=${orderData.firstName}&fullName[last]=${orderData.lastName}&dob[day]=&dob[month]=&dob[year]=&email=${orderData.email}&phoneNumber=${orderData.phone}&sex=&height_fi_feet=&height_fi_inches=&weight_lbs=&goal_weight=&address[city]=${orderData.address.city}&address[postal]=${orderData.address.postal_code}&address[addr_line1]=${orderData.address.line1},${orderData.address.line2}&med=${capitalizeFirstLetter(orderData.productName).slice(0, 1)}`;
+                    const url = `https://www.fmmeds.co/onboarding.html?usState=${orderData.address.state} (${stateMap[orderData.address.state]})&fullName[first]=${orderData.firstName}&fullName[last]=${orderData.lastName}&dob[day]=&dob[month]=&dob[year]=&email=${orderData.email}&phoneNumber=${orderData.phone}&sex=&height_fi_feet=&height_fi_inches=&weight_lbs=&goal_weight=&address[city]=${orderData.address.city}&address[postal]=${orderData.address.postal_code}&address[addr_line1]=${orderData.address.line1},${orderData.address.line2}&med=${capitalizeFirstLetter(orderData.productName).slice(0, 1)}`;
 
                     window.location.assign(url);
                   }}

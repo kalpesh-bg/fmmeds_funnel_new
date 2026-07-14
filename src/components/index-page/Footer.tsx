@@ -85,7 +85,7 @@ export default function Footer({ disc }) {
               {/* Trust badge */}
               <div>
                 <a
-                  href="https://www.legitscript.com/websites/?checker_keywords=fmmeds.com"
+                  href="https://www.legitscript.com/websites/?checker_keywords=fmmeds.co"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block transition-opacity hover:opacity-80"

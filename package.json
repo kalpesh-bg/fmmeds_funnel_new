@@ -12,7 +12,8 @@
     "sync:staging": "vite build --mode staging && gsutil rsync -r ./dist/ \"gs://staging-fmmedsshop-com\"",
     "sync:staging-munvio": "vite build --mode staging-munvio && gsutil rsync -r ./dist/ \"gs://fmmeds-stg-munvio-com\"",
     "sync:munvio": "vite build --mode munvio && gsutil rsync -r ./dist/ \"gs://fmmeds-munvio-com\"",
-    "sync:pay-munvio": "vite build --mode munvio && gsutil rsync -r ./dist/ \"gs://pay-fmmeds-com\""
+    "sync:pay-munvio": "vite build --mode munvio && gsutil rsync -r ./dist/ \"gs://pay-fmmeds-com\"",
+    "sync:fmmeds-co": "vite build --mode production && gsutil rsync -r ./dist/ \"gs://fmmeds-co\""
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

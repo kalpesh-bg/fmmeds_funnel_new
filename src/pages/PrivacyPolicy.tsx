@@ -40,10 +40,10 @@ const PrivacyPolicy = () => {
             information we may collect from you or that you may provide when you
             visit the website{" "}
             <a
-              href="https://www.fmmeds.com"
+              href="https://www.fmmeds.co"
               className="text-blue-600 hover:underline underline"
             >
-              www.fmmeds.com
+              www.fmmeds.co
             </a>{" "}
             (our “Site”), and our practices for collecting, using, maintaining,
             protecting, and disclosing that information.
